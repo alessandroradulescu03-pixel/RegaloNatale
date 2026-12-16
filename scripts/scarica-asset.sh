@@ -29,6 +29,7 @@ to_jpg /tmp/wax-seal.png       assets/wax-seal.jpg       512
 to_jpg /tmp/paper-cream.png    assets/paper-cream.jpg    900
 
 # video (MP4 H.264, compatibile con iPhone e WhatsApp)
+# NB: in assets/ ci sono già versioni compresse per il telefono: riscaricando le sostituisci con gli originali pesanti
 get hf_20261215_163109_97f17463-b3f2-4aba-a15e-4a3d6bb68bf7.mp4 assets/ambient-room.mp4
 get hf_20261215_163045_45c556a6-1f2f-48f1-aaca-c7debb497ef5.mp4 assets/reveal-light.mp4
 

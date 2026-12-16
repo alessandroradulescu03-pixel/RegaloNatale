@@ -37,7 +37,8 @@ Non serve niente da installare e non c'è nessuna build: sono file statici, quin
 
 | File | Uso |
 |---|---|
-| `assets/ticket.png` | il biglietto originale (non viene modificato) |
+| `assets/ticket.png` | il biglietto originale, a piena qualità |
+| `assets/ticket-web.jpg` | lo stesso biglietto alleggerito (600 KB) per caricarsi veloce sul telefono |
 | `assets/bg-room.jpg` | la stanza buia (sfondo e poster del video) |
 | `assets/ambient-room.mp4` | la stanza che prende vita: camera lenta, polvere, neve |
 | `assets/envelope-paper.jpg` | la carta nera della busta |

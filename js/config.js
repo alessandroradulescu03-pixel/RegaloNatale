@@ -4,7 +4,7 @@
 const HF = 'https://d8j0ntlcm91z4.cloudfront.net/user_3KbapUIVtGHd95wQV4evCgvqlxJ/';
 
 export const ASSETS = {
-  ticket:     { local: 'assets/ticket.png',        remote: HF + 'hf_20261215_155615_2e9f730e-f72d-4c2b-96fa-cfe351c0fe51.png' },
+  ticket:     { local: 'assets/ticket-web.jpg',    remote: 'assets/ticket.png' }, // versione leggera per il telefono; ticket.png è l'originale
   background: { local: 'assets/bg-room.jpg',       remote: HF + 'hf_20261215_163018_8a86dc0b-7c3b-4526-9d12-c87ccbf465d4.png' },
   envelope:   { local: 'assets/envelope-paper.jpg', remote: HF + 'hf_20261215_163020_e80e3b23-0e29-4220-a71f-6ecc8ca7e16a.png' },
   seal:       { local: 'assets/wax-seal.jpg',      remote: HF + 'hf_20261215_163021_2a6fad21-b7be-4800-9bac-47ec8277c1f0.png' },
@@ -44,7 +44,6 @@ export const CONFIG = {
 
   dedication: {
     line: 'Il nostro prossimo ricordo inizia qui.',
-    note: 'Il QR code arriva a ridosso del concerto. Tu intanto inizia a ripassare i testi.',
     signature: 'con amore, Ale',
   },
 

@@ -15,7 +15,7 @@ const el = {
   ticketPaper: $('ticketPaper'), ticketSheen: $('ticketSheen'), ticketShadow: $('ticketShadow'),
   introUi: $('introUi'), caption: $('caption'), openBtn: $('openBtn'),
   story: $('story'), storyLine: $('storyLine'), readyBtn: $('readyBtn'),
-  dedication: $('dedication'), dedLine: $('dedLine'), dedNote: $('dedNote'), signature: $('signature'), replayBtn: $('replayBtn'),
+  dedication: $('dedication'), dedLine: $('dedLine'), signature: $('signature'), replayBtn: $('replayBtn'),
   soundBtn: $('soundBtn'), focus: $('focus'), focusImg: $('focusImg'),
 };
 
@@ -31,7 +31,6 @@ $('envSubtitle').textContent = CONFIG.envelope.subtitle;
 $('openLabel').textContent = CONFIG.intro.cta;
 $('readyLabel').textContent = CONFIG.ready.cta;
 $('replayLabel').textContent = CONFIG.replay;
-el.dedNote.textContent = CONFIG.dedication.note;
 el.ticket.setAttribute('aria-label', CONFIG.ticket.alt);
 el.ticketImg.alt = CONFIG.ticket.alt;
 
@@ -56,11 +55,14 @@ const both = (a) => [a.local, a.remote].filter(Boolean);
 async function prepareAssets() {
   // texture della busta, del sigillo e della carta: arrivano come variabili CSS
   const root = document.documentElement.style;
-  const [envTex, sealTex, paperTex, bg] = await Promise.all([
+  let [envTex, sealTex, paperTex, bg] = await Promise.all([
     loadImage(both(ASSETS.envelope)), loadImage(both(ASSETS.seal)),
     loadImage(both(ASSETS.paper)), loadImage(both(ASSETS.background)),
   ]);
   const cls = document.documentElement.classList;
+  // percorsi assoluti: dentro una variabile CSS un percorso relativo verrebbe letto rispetto a css/
+  const abs = (u) => (u ? new URL(u, document.baseURI).href : u);
+  [envTex, sealTex, paperTex] = [envTex, sealTex, paperTex].map(abs);
   if (envTex) { root.setProperty('--env-tex', `url("${envTex}")`); cls.add('has-env-tex'); }
   if (sealTex) { root.setProperty('--seal-tex', `url("${sealTex}")`); cls.add('has-seal-tex'); }
   if (paperTex) root.setProperty('--paper-tex', `url("${paperTex}")`);
@@ -434,7 +436,7 @@ function playBurst() {
   try { v.currentTime = 0; } catch (e) {}
   const p = v.play();
   if (p) p.catch(() => {});
-  anim(v, [{ opacity: 0 }, { opacity: 0.95, offset: 0.15 }, { opacity: 0.8, offset: 0.6 }, { opacity: 0 }], { duration: 5200, easing: 'linear' });
+  anim(v, [{ opacity: 0 }, { opacity: 0.75, offset: 0.15 }, { opacity: 0.6, offset: 0.6 }, { opacity: 0 }], { duration: 5200, easing: 'linear' });
 }
 
 function sheen() {
@@ -458,8 +460,6 @@ async function sceneDedication() {
   setWords(el.dedLine, CONFIG.dedication.line);
   await wordsIn(el.dedLine, { stagger: 110, duration: 1700 });
   await wait(900);
-  await fadeUp(el.dedNote, { duration: 1300, distance: 10 });
-  await wait(700);
   await writeSignature();
   await wait(500);
   state.phase = 'done';
@@ -599,7 +599,7 @@ async function replay() {
 
   cancelAll([el.env, el.envStage, el.card, el.cardGlow, el.innerGlow, el.flap, el.seal, el.sealGlow, el.sealL, el.sealR,
     el.sealCrack, el.ticket, el.ticketPos, el.ticketPaper, el.ticketShadow, el.ticketLayer, el.dedication, el.dedLine,
-    el.dedNote, el.replayBtn, el.story, el.storyLine, el.readyBtn, el.openBtn, el.caption, el.introUi, el.bgVideo, el.bgPlate, el.world]);
+    el.replayBtn, el.story, el.storyLine, el.readyBtn, el.openBtn, el.caption, el.introUi, el.bgVideo, el.bgPlate, el.world]);
   el.ticketLayer.classList.remove('is-on');
   el.env.insertBefore(el.flap, el.seal);
   el.env.style.opacity = 0;
@@ -608,7 +608,7 @@ async function replay() {
   el.ticket.style.transition = '';
   el.card.style.visibility = '';
   el.signature.innerHTML = '';
-  [el.dedication, el.dedNote, el.replayBtn, el.story, el.readyBtn, el.openBtn].forEach((n) => show(n, false));
+  [el.dedication, el.replayBtn, el.story, el.readyBtn, el.openBtn].forEach((n) => show(n, false));
   el.bgVideo.style.opacity = 1;
   el.bgPlate.style.opacity = 1;
   atmo.setGlow(0);
@@ -634,7 +634,7 @@ el.replayBtn.addEventListener('click', replay);
    Avvio
    --------------------------------------------------------- */
 (async function boot() {
-  [el.introUi, el.openBtn, el.story, el.readyBtn, el.dedication, el.dedNote, el.replayBtn].forEach((n) => show(n, false));
+  [el.introUi, el.openBtn, el.story, el.readyBtn, el.dedication, el.replayBtn].forEach((n) => show(n, false));
   layout();
   setupVideos();
   atmo.start();
