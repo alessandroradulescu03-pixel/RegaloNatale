@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#080808">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="robots" content="noindex, nofollow">
+<title>For Camilla</title>
+<meta name="description" content="Ho preparato qualcosa per te…">
+<meta property="og:title" content="For Camilla Cè">
+<meta property="og:description" content="Ho preparato qualcosa per te…">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://d8j0ntlcm91z4.cloudfront.net/user_3KbapUIVtGHd95wQV4evCgvqlxJ/hf_20261215_163018_8a86dc0b-7c3b-4526-9d12-c87ccbf465d4.png">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600&family=Great+Vibes&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+
+<!-- profondità: luce lontana, fasci volumetrici, particelle -->
+<div class="sky" aria-hidden="true">
+  <div class="sky__plate" id="bgPlate"></div>
+  <video class="sky__video" id="bgVideo" muted playsinline webkit-playsinline preload="auto" disablepictureinpicture disableremoteplayback></video>
+  <div class="sky__far-light"></div>
+  <div class="sky__side-light"></div>
+  <div class="sky__beam"></div>
+</div>
+<canvas id="atmo" class="atmo" aria-hidden="true"></canvas>
+
+<main class="viewport" id="viewport">
+  <div class="world" id="world">
+
+    <!-- SCENA 1–2: la busta -->
+    <div class="env-stage" id="envStage">
+      <div class="env" id="env" role="button" tabindex="0" aria-label="Apri il tuo regalo">
+        <div class="env__shadow"></div>
+        <div class="env__back"><div class="env__inner-glow" id="innerGlow"></div></div>
+        <div class="env__card" id="card">
+          <div class="env__card-face"></div>
+          <div class="env__card-glow" id="cardGlow"></div>
+        </div>
+        <div class="env__front">
+          <div class="env__border"></div>
+          <div class="env__sheen"></div>
+          <p class="env__title" id="envTitle"></p>
+          <p class="env__subtitle" id="envSubtitle"></p>
+          <span class="env__foil" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="16" height="16"><path d="M12 1.5l1.9 7.2 7.6.3-6.1 4.4 2.3 7.2L12 16.3l-5.7 4.3 2.3-7.2L2.5 9l7.6-.3z" fill="url(#foil)"/><defs><linearGradient id="foil" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F6E1A6"/><stop offset=".5" stop-color="#D6B15C"/><stop offset="1" stop-color="#8E6B26"/></linearGradient></defs></svg>
+          </span>
+        </div>
+        <div class="env__flap" id="flap">
+          <div class="env__flap-face"></div>
+          <div class="env__flap-back"></div>
+        </div>
+        <div class="seal" id="seal">
+          <div class="seal__glow" id="sealGlow"></div>
+          <div class="seal__half seal__half--l" id="sealL"><span>C</span></div>
+          <div class="seal__half seal__half--r" id="sealR"><span>C</span></div>
+          <div class="seal__crack" id="sealCrack"></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<!-- luce dorata della rivelazione (video Higgsfield, in fusione "screen") -->
+<video class="burst" id="burstVideo" muted playsinline webkit-playsinline preload="auto" aria-hidden="true" disablepictureinpicture disableremoteplayback></video>
+
+<!-- il biglietto vive in un livello suo, sopra la camera -->
+<div class="ticket-layer" id="ticketLayer" aria-hidden="true">
+  <div class="ticket-pos" id="ticketPos">
+    <div class="ticket-shadow" id="ticketShadow"></div>
+    <div class="ticket" id="ticket" role="img">
+      <img class="ticket__img" id="ticketImg" alt="" decoding="async">
+      <div class="ticket__paper" id="ticketPaper"></div>
+      <div class="ticket__sheen" id="ticketSheen"></div>
+      <div class="ticket__edge"></div>
+    </div>
+  </div>
+</div>
+
+<!-- testi e controlli -->
+<section class="ui" id="ui">
+  <div class="intro-ui" id="introUi">
+    <p class="caption" id="caption"></p>
+    <button class="cta" id="openBtn" type="button"><span class="cta__label" id="openLabel"></span><span class="cta__glint" aria-hidden="true"></span></button>
+  </div>
+
+  <div class="story" id="story" aria-live="polite">
+    <p class="story__line" id="storyLine"></p>
+    <button class="cta cta--ready" id="readyBtn" type="button"><span class="cta__label" id="readyLabel"></span><span class="cta__glint" aria-hidden="true"></span></button>
+  </div>
+
+  <div class="dedication" id="dedication" aria-live="polite">
+    <p class="dedication__line" id="dedLine"></p>
+    <p class="dedication__note" id="dedNote"></p>
+    <svg class="signature" id="signature" viewBox="0 0 320 70" role="img"></svg>
+    <button class="replay" id="replayBtn" type="button">
+      <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7M3 4v5h5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span id="replayLabel"></span>
+    </button>
+  </div>
+</section>
+
+<button class="sound" id="soundBtn" type="button" aria-pressed="false" aria-label="Attiva l'audio">
+  <svg class="sound__off" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4zM17 9l4 6M21 9l-4 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <svg class="sound__on" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4zM16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <span class="sound__label">Audio</span>
+</button>
+
+<div class="focus" id="focus" hidden>
+  <img id="focusImg" alt="">
+  <p class="focus__hint">Tocca per chiudere</p>
+</div>
+
+<div class="rotate" aria-hidden="true"><p>Gira il telefono in verticale</p></div>
+<div class="grain" aria-hidden="true"></div>
+<div class="vignette" id="vignette" aria-hidden="true"></div>
+
+<noscript><p class="noscript">Per vedere la sorpresa attiva JavaScript.</p></noscript>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
